@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Box Clicker v0.0.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🍔 Food Box Clicker</h1>
+    <h3>Update v0.0.0</h3>
+
+    <div class="money-container">
+        <h2>$<span id="money">0</span></h2>
+    </div>
+
+    <button id="coinBtn">🪙</button>
+    <p>Click the coin to earn money!</p>
+
+    <div class="shop">
+        <h2>Boxes</h2>
+
+        <button onclick="openBox('basic')">
+            📦 Basic Box ($50)
+        </button>
+
+        <button onclick="openBox('rare')">
+            🎁 Rare Box ($200)
+        </button>
+
+        <button onclick="openBox('epic')">
+            ✨ Epic Box ($500)
+        </button>
+    </div>
+
+    <div class="result">
+        <h2>Last Food</h2>
+        <p id="resultText">Nothing yet...</p>
+    </div>
+
+    <div class="inventory">
+        <h2>Food Collection</h2>
+        <ul id="inventoryList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
