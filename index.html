@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Box Clicker v0.0.0</title>
+    <title>Food Box Clicker v0.0.1</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <div class="winter-banner">
+        <h2>❄️ Winter Event Countdown</h2>
+        <div id="countdown">Loading...</div>
+    </div>
+
     <h1>🍔 Food Box Clicker</h1>
-    <h3>Update v0.0.0</h3>
+    <h3>Update v0.0.1</h3>
 
     <div class="money-container">
-        <h2>$<span id="money">0</span></h2>
+        $<span id="money">0</span>
     </div>
 
     <button id="coinBtn">🪙</button>
+
     <p>Click the coin to earn money!</p>
 
     <div class="shop">
@@ -40,7 +46,10 @@
     </div>
 
     <div class="inventory">
-        <h2>Food Collection</h2>
+        <h2>
+            Collection (<span id="foodCount">0</span>)
+        </h2>
+
         <ul id="inventoryList"></ul>
     </div>
 
