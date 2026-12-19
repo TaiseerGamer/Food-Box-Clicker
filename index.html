@@ -3,57 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Box Clicker v0.0.1</title>
+
+    <title>Food Box Clicker v0.0.2</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <div class="winter-banner">
-        <h2>❄️ Winter Event Countdown</h2>
-        <div id="countdown">Loading...</div>
-    </div>
+    <header>
+        <h1>🍔 Food Box Clicker</h1>
+        <p class="version">Version 0.0.2</p>
+        <p>❄️ Winter Event Update</p>
+    </header>
 
-    <h1>🍔 Food Box Clicker</h1>
-    <h3>Update v0.0.1</h3>
+    <main>
 
-    <div class="money-container">
-        $<span id="money">0</span>
-    </div>
+        <!-- EVENT COUNTDOWNS -->
 
-    <button id="coinBtn">🪙</button>
+        <section class="event-panel">
 
-    <p>Click the coin to earn money!</p>
+            <h2>❄️ Winter Event</h2>
 
-    <div class="shop">
-        <h2>Boxes</h2>
+            <p id="winterCountdown">
+                Loading countdown...
+            </p>
 
-        <button onclick="openBox('basic')">
-            📦 Basic Box ($50)
-        </button>
+            <p id="winterStatus"></p>
 
-        <button onclick="openBox('rare')">
-            🎁 Rare Box ($200)
-        </button>
+            <hr>
 
-        <button onclick="openBox('epic')">
-            ✨ Epic Box ($500)
-        </button>
-    </div>
+            <h2>🎄 Christmas Event: Part 2</h2>
 
-    <div class="result">
-        <h2>Last Food</h2>
-        <p id="resultText">Nothing yet...</p>
-    </div>
+            <p id="christmasCountdown">
+                Loading countdown...
+            </p>
 
-    <div class="inventory">
-        <h2>
-            Collection (<span id="foodCount">0</span>)
-        </h2>
+            <p id="christmasStatus"></p>
 
-        <ul id="inventoryList"></ul>
-    </div>
+            <div class="disclaimer">
+                ⚠️ Disclaimer: These events are for
+                introducing new game features and content,
+                not for celebrating holidays.
+            </div>
 
-    <script src="script.js"></script>
+        </section>
+
+
+        <!-- MONEY -->
+
+        <section class="money-panel">
+
+            <h2>💰 Your Money</h2>
+
+            <div class="money-display">
+                $<span id="money">0</span>
+            </div>
+
+            <button id="coinBtn" type="button">
+                🪙
+            </button>
+
+            <p>Click the coin to earn $1!</p>
+
+        </section>
+
+
+        <!-- SHOP -->
+
+        <section class="shop">
+
+            <h2>📦 Box Shop</h2>
+
+            <div class="box-grid">
+
+                <button
+                    class="box basic-box"
+                    data-box="basic"
+                    type="button"
+                >
+                    📦 Basic Box
+                    <span>$50</span>
+                </button>
+
+                <button
+                    class="box rare-box"
+                    data-box="rare"
+                    type="button"
+                >
+                    🎁 Rare Box
+                    <span>$200</span>
+                </button>
+
+                <button
+                    class="box epic-box"
+                    data-box="epic"
+                    type="button"
+                >
+                    ✨ Epic Box
+                    <span>$500</span>
+                </button>
+
+            </div>
+
+            <p>
+                More expensive boxes have better luck!
+            </p>
+
+            <p class="event-info">
+                ❄️ Seasonal foods can appear during
+                their respective events!
+            </p>
+
+        </section>
+
+
+        <!-- BOX RESULT -->
+
+        <section class="result-panel">
+
+            <h2>🎉 Latest Reward</h2>
+
+            <div id="resultText">
+                Open a box to discover food!
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY -->
+
+        <section class="inventory">
+
+            <h2>🎒 Your Inventory</h2>
+
+            <p>
+                Total Foods:
+                <span id="foodCount">0</span>
+            </p>
+
+            <div id="inventoryList"></div>
+
+        </section>
+
+
+        <!-- COLLECTION BOOK -->
+
+        <section class="collection">
+
+            <h2>📖 Collection Book</h2>
+
+            <p>
+                Discovered:
+                <span id="collectionCount">0</span>
+                /
+                <span id="collectionTotal">0</span>
+            </p>
+
+            <div id="collectionList"></div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="statistics">
+
+            <h2>📊 Player Statistics</h2>
+
+            <p>
+                🪙 Total Clicks:
+                <span id="totalClicks">0</span>
+            </p>
+
+            <p>
+                📦 Boxes Opened:
+                <span id="boxesOpened">0</span>
+            </p>
+
+            <p>
+                💰 Total Money Earned:
+                $<span id="totalEarned">0</span>
+            </p>
+
+            <p>
+                💵 Foods Sold:
+                <span id="foodsSold">0</span>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>🍔 Food Box Clicker</p>
+
+        <p>Update v0.0.2</p>
+
+        <p>Winter Event Edition ❄️</p>
+
+    </footer>
 
 </body>
 </html>
