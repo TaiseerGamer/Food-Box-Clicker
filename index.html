@@ -1,211 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Food Box Clicker v0.0.2</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <script src="script.js" defer></script>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131c35">
+  <title>Food Box Clicker v0.1.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-    <header>
-        <h1>🍔 Food Box Clicker</h1>
-        <p class="version">Version 0.0.2</p>
-        <p>❄️ Winter Event Update</p>
-    </header>
-
-    <main>
-
-        <!-- EVENT COUNTDOWNS -->
-
-        <section class="event-panel">
-
-            <h2>❄️ Winter Event</h2>
-
-            <p id="winterCountdown">
-                Loading countdown...
-            </p>
-
-            <p id="winterStatus"></p>
-
-            <hr>
-
-            <h2>🎄 Christmas Event: Part 2</h2>
-
-            <p id="christmasCountdown">
-                Loading countdown...
-            </p>
-
-            <p id="christmasStatus"></p>
-
-            <div class="disclaimer">
-                ⚠️ Disclaimer: These events are for
-                introducing new game features and content,
-                not for celebrating holidays.
-            </div>
-
-        </section>
-
-
-        <!-- MONEY -->
-
-        <section class="money-panel">
-
-            <h2>💰 Your Money</h2>
-
-            <div class="money-display">
-                $<span id="money">0</span>
-            </div>
-
-            <button id="coinBtn" type="button">
-                🪙
-            </button>
-
-            <p>Click the coin to earn $1!</p>
-
-        </section>
-
-
-        <!-- SHOP -->
-
-        <section class="shop">
-
-            <h2>📦 Box Shop</h2>
-
-            <div class="box-grid">
-
-                <button
-                    class="box basic-box"
-                    data-box="basic"
-                    type="button"
-                >
-                    📦 Basic Box
-                    <span>$50</span>
-                </button>
-
-                <button
-                    class="box rare-box"
-                    data-box="rare"
-                    type="button"
-                >
-                    🎁 Rare Box
-                    <span>$200</span>
-                </button>
-
-                <button
-                    class="box epic-box"
-                    data-box="epic"
-                    type="button"
-                >
-                    ✨ Epic Box
-                    <span>$500</span>
-                </button>
-
-            </div>
-
-            <p>
-                More expensive boxes have better luck!
-            </p>
-
-            <p class="event-info">
-                ❄️ Seasonal foods can appear during
-                their respective events!
-            </p>
-
-        </section>
-
-
-        <!-- BOX RESULT -->
-
-        <section class="result-panel">
-
-            <h2>🎉 Latest Reward</h2>
-
-            <div id="resultText">
-                Open a box to discover food!
-            </div>
-
-        </section>
-
-
-        <!-- INVENTORY -->
-
-        <section class="inventory">
-
-            <h2>🎒 Your Inventory</h2>
-
-            <p>
-                Total Foods:
-                <span id="foodCount">0</span>
-            </p>
-
-            <div id="inventoryList"></div>
-
-        </section>
-
-
-        <!-- COLLECTION BOOK -->
-
-        <section class="collection">
-
-            <h2>📖 Collection Book</h2>
-
-            <p>
-                Discovered:
-                <span id="collectionCount">0</span>
-                /
-                <span id="collectionTotal">0</span>
-            </p>
-
-            <div id="collectionList"></div>
-
-        </section>
-
-
-        <!-- STATISTICS -->
-
-        <section class="statistics">
-
-            <h2>📊 Player Statistics</h2>
-
-            <p>
-                🪙 Total Clicks:
-                <span id="totalClicks">0</span>
-            </p>
-
-            <p>
-                📦 Boxes Opened:
-                <span id="boxesOpened">0</span>
-            </p>
-
-            <p>
-                💰 Total Money Earned:
-                $<span id="totalEarned">0</span>
-            </p>
-
-            <p>
-                💵 Foods Sold:
-                <span id="foodsSold">0</span>
-            </p>
-
-        </section>
-
-    </main>
-
-    <footer>
-
-        <p>🍔 Food Box Clicker</p>
-
-        <p>Update v0.0.2</p>
-
-        <p>Winter Event Edition ❄️</p>
-
-    </footer>
-
+<header class="topbar">
+  <div><div class="brand">🍔 Food Box Clicker <span class="version">v0.1.0</span></div><div class="subtitle">The Big Gameplay Update</div></div>
+  <div class="wallet">💰 $<span id="money">0</span></div>
+</header>
+<main>
+  <section class="hero panel" aria-labelledby="playTitle">
+    <div><small class="eyebrow">CLICK • COLLECT • UPGRADE</small><h1 id="playTitle">Build your food empire!</h1><p>Earn coins, discover delicious new foods, and upgrade your clicking power.</p><div class="stat-strip"><span>👆 <b id="clickPower">1</b> / click</span><span>⚙️ <b id="autoRate">0</b> / second</span><span>🏆 <b id="level">1</b> level</span></div></div>
+    <div class="click-area"><button type="button" id="coinBtn" aria-label="Earn coins by clicking">🪙</button><div id="clickFeedback" aria-live="polite">Tap the coin!</div></div>
+  </section>
+  <nav class="tabs" aria-label="Game sections">
+    <button type="button" class="tab active" data-page="shop" aria-pressed="true">📦 Boxes</button>
+    <button type="button" class="tab" data-page="upgrades" aria-pressed="false">🚀 Upgrades</button>
+    <button type="button" class="tab" data-page="inventory" aria-pressed="false">🎒 Inventory</button>
+    <button type="button" class="tab" data-page="collection" aria-pressed="false">📖 Collection</button>
+    <button type="button" class="tab" data-page="goals" aria-pressed="false">🏆 Goals</button>
+    <button type="button" class="tab" data-page="events" aria-pressed="false">❄️ Events</button>
+  </nav>
+  <section class="page" id="page-shop">
+    <div class="section-heading"><div><h2>📦 Loot Box Shop</h2><p>Higher-cost boxes have better chances at rare foods. Open 1 or 5 at once.</p></div><div class="badge" id="pityLabel">Legendary pity: 0 / 30</div></div>
+    <div class="box-grid" id="boxGrid"></div>
+    <div class="panel reward"><h3>✨ Your latest opening</h3><div id="resultText" aria-live="polite">Open your first box to reveal a food!</div></div>
+    <div class="panel"><h3>🎯 Rarity odds</h3><div id="oddsDisplay" class="odds"></div><p class="hint">Legendary pity guarantees a legendary on the 30th opening without one. Seasonal drops are checked separately when active.</p></div>
+  </section>
+  <section class="page hidden" id="page-upgrades"><div class="section-heading"><div><h2>🚀 Power Upgrades</h2><p>Permanent upgrades, paid with in-game coins.</p></div></div><div class="upgrade-grid" id="upgradeGrid"></div></section>
+  <section class="page hidden" id="page-inventory"><div class="section-heading"><div><h2>🎒 Your Inventory</h2><p><b id="foodCount">0</b> foods owned. Sell foods to earn extra money.</p></div><button type="button" id="sellDuplicates" class="secondary">Sell duplicates (keep 1 each)</button></div><div class="filters"><label>Find food <input id="inventorySearch" type="search" placeholder="Search names..."></label><label>Rarity <select id="inventoryRarity"><option value="All">All</option></select></label><label>Sort <select id="inventorySort"><option value="rarity">Rarity</option><option value="name">Name</option><option value="value">Sell value</option><option value="count">Quantity</option></select></label></div><div class="food-grid" id="inventoryList"></div></section>
+  <section class="page hidden" id="page-collection"><div class="section-heading"><div><h2>📖 Food Collection</h2><p>Discover all <b id="collectionTotal">0</b> unique foods!</p></div><div class="badge"><span id="collectionCount">0</span> discovered</div></div><div class="progress"><div id="collectionBar"></div></div><div class="food-grid" id="collectionList"></div></section>
+  <section class="page hidden" id="page-goals"><div class="section-heading"><div><h2>🏆 Achievements & Stats</h2><p>Complete achievements to earn coin rewards.</p></div></div><div id="achievementList" class="achievements"></div><div class="panel"><h3>📊 Lifetime stats</h3><div class="stats-grid"><div>Clicks <strong id="totalClicks">0</strong></div><div>Boxes opened <strong id="boxesOpened">0</strong></div><div>Coins earned <strong id="totalEarned">0</strong></div><div>Foods sold <strong id="foodsSold">0</strong></div><div>Legendary drops <strong id="legendaryCount">0</strong></div><div>Coins spent <strong id="totalSpent">0</strong></div></div></div></section>
+  <section class="page hidden" id="page-events"><div class="section-heading"><div><h2>❄️ Seasonal Event Center</h2><p>The event schedule from v0.0.2 remains available.</p></div></div><div class="event-grid"><div class="panel event"><h3>❄️ Winter Part 1</h3><p id="winterCountdown">Loading...</p><small id="winterStatus"></small><p>Frozen Apple, Ice Cream, Snowman Cookie</p></div><div class="panel event"><h3>🎄 Christmas Part 2</h3><p id="christmasCountdown">Loading...</p><small id="christmasStatus"></small><p>Candy Cane, Gingerbread, Festive Cake</p></div></div><div class="panel disclaimer">⚠️ Disclaimer: These events are included to introduce gameplay features and content, not for celebrating holidays. Both events end January 2, 2027 at 12 PM EST. Limited foods you own remain yours after the event.</div></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer>Food Box Clicker • v0.1.0 • Your progress saves locally in this browser.</footer>
 </body>
 </html>
